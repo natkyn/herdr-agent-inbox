@@ -39,7 +39,7 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
   - `agent-inbox.read-all`;
   - `agent-inbox.pin`: the same as Pin to title bar.
   Every shown copy hears a command; the first acts and the others skip it (same command within 400 ms).
-- **Demo** (`props.demo`): six sample items (a wait, two finishes, a marked one, a snoozed one and a read one) and no tracking.
+- **Demo** (`props.demo`): six sample items (a wait, two finishes, a marked one, a snoozed one and a read one) and no tracking; the button in demo mode opens a demo list. `preview.png` was taken this way.
 
 ## Built from
 

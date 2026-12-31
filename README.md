@@ -4,7 +4,7 @@ A [Herdr](https://herdr.dev) mod: agents that need a look, in one list that reme
 
 When an agent waits on you, or finishes while you are away, it lands in the inbox as **unread** and stays there until you open it from the inbox or mark it read. Herdr forgets a finish as soon as you glance at the pane; the inbox doesn't. Snooze one for later, or put any agent back with "mark unread". A wait you answer clears itself.
 
-![The inbox panel](preview.png)
+![INBOX on the title bar with its list open](preview.png)
 
 ## Install
 
