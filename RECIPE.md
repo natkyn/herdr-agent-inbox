@@ -15,7 +15,8 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
   - buttons (11.5 px, bordered): `Read`, `15m`, `1h` on unread rows; `Unread` on read or snoozed rows; `✕` on all.
 - **Empty:** `Nothing needs you.`, `Nothing snoozed.` or `Nothing read yet.`
 - **Footer:** `☐ Auto-read when seen` (a toggle) and `Ctrl+Shift+P · Inbox`.
-- **Compact** (`props.compact`): a centered pill, a dot and `INBOX n`; red frame and pulsing dot while a wait is unread, `accent` with any other unread, `muted` with none.
+- **Mini window** (`props.mini`, the default way to keep it): a Herdr window (`kind: "window"`, `key: "agent-inbox"`, `keep: true`, `frame: "none"`) holding one pill on `popover` with an 8 px radius and a 1 px `border` (`blocked` while a wait is unread): a dot, `INBOX n` and a small `✕`. The dot is red and pulsing while a wait is unread, `accent` with any other unread, `muted` with none. A press drags it; Herdr keeps where it was dropped and reopens it on the next start (with its layout). A click opens the list as a popup at the pointer; `✕` closes the window.
+- **Compact** (`props.compact`): the same pill, centered in a layout block or pane.
 
 ## How it behaves
 
@@ -27,6 +28,7 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
 - **Snooze:** `15m` or `1h` hides the item under `Snoozed`; when the time is up it comes back unread.
 - **Closed agents** stay with `Closed` until you remove them; their row click only marks them read.
 - **Order:** waits first, then finishes, then marked, newest first within each; snoozed by when they come back.
+- **Opening:** `Inbox: open` (`mod.open`) shows the list as a popup. If no mini window is open and the layout shows no inbox (no `agent-inbox` block, no glass-cmd top bar), the list also opens the mini window at the pointer.
 - **Go to:** a row click runs `space.select`, `tab.select` and `pane.focus` for the agent, then marks it read (and closes the popup).
 - **Commands** (`nextCommand()`; palette entries in `mod.json`):
   - `agent-inbox.next`: go to the top unread agent that is still open;
@@ -37,7 +39,7 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
 
 ## Built from
 
-- `mod.json`: `place: right`, size 340, title `Inbox`, four palette entries.
+- `mod.json`: `place: none` (it takes no room until you open it), title `Inbox`, four palette entries.
 - `inbox.js`: the state.
   - One list for every copy in `shared("agent-inbox.state")`: `{ items: { [address]: item }, last: { [address]: status }, autoRead }`. An item is `{ address, pane, space, tab, where, name, app, kind: "blocked" | "done" | "manual", at, unread, snooze, manual?, gone? }`.
   - `track(cx)` compares `agents()` with `last` and updates the list. It writes only when something changed, and saves only when the list (not just `last`) changed.
@@ -48,7 +50,8 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
 
 ## Watch out
 
-- Tracking happens only in a running copy. A copy starts the first time it is shown, so a hidden block never tracks, and a popup tracks only while open.
+- Tracking happens only in a running copy. A copy starts the first time it is shown, so a hidden block never tracks, and a popup tracks only while open: that is why the palette also opens the mini window.
+- The mini windows open are counted in module state (`minis`), not in `shared`: a shared heartbeat would redraw every mod each beat.
 - An agent's title changes all the time (spinners, status words). Following it would rewrite the shared state and redraw every mod every few seconds: the name is taken once.
 - A mod may not import from another mod's folder. A layout or mod that wants to track the inbox itself (without showing it) keeps its own exact copy of `inbox.js`; both share the same state key and file.
 
@@ -58,5 +61,6 @@ Colors come from `theme()`, so it follows any theme, light or dark (`surface` in
 - An agent that waits on you shows as a red unread row and clears once you answer it.
 - An agent that finishes while you are on another tab shows as unread and stays unread after you look at it, until you click its row; with `Auto-read when seen` on it clears when you look.
 - `15m` moves a row under `Snoozed`, and it comes back unread when the time is up.
-- After restarting Herdr the unread and read rows are still there.
+- After restarting Herdr the unread and read rows are still there, and the mini window is back where it was dropped.
+- On Herdr's default layout, `Inbox: open` shows the list and the mini window; closing the list leaves only the mini window, and nothing takes room in the layout.
 - `Inbox: mark the focused agent unread` from the palette adds the focused agent as `Marked to look at`.

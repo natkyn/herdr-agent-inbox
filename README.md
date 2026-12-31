@@ -13,9 +13,9 @@ When an agent waits on you, or finishes while you are away, it lands in the inbo
    ```
    herdr-app check mods/agent-inbox
    ```
-   The first time Herdr sees the folder it docks the inbox as a right column of the layout you are on. After that your layouts decide where it goes.
+3. Press Ctrl+Shift+P and run **Inbox: open**. The list opens, and so does a small floating `● INBOX n` window. It takes no room in your layout: drag it anywhere and Herdr keeps the spot, and brings it back the next time you start Herdr. A click on it opens the list; its `✕` hides it until you run **Inbox: open** again.
 
-The inbox only notices agents while a copy of it is on screen (a panel, a pane, or the small button below), so keep one in your layout. Opening it only as a popup from the palette shows the list but doesn't watch in between.
+The inbox only notices agents while a copy of it is running: the floating window, or a block in your layout (below). With none of them open, nothing is tracked in between.
 
 ## Use
 
@@ -27,7 +27,7 @@ The inbox only notices agents while a copy of it is on screen (a panel, a pane, 
   ```json
   { "global": { "alt-i": "agent-inbox.next", "alt-shift-i": "agent-inbox.mark" } }
   ```
-- **A small button for a bar:** a block or pane with props `{"compact": true}` shows `INBOX n` (red while one waits on you); a click opens the list.
+- **In a layout instead:** a block or pane with `{"mod": "agent-inbox"}` shows the list; with props `{"compact": true}` it is the `INBOX n` button. Then the palette opens only the list, not the floating window.
 - **Demo:** props `{"demo": true}` shows sample items and tracks nothing, for screenshots.
 
 The list is saved in `~/.config/herdr-app/data/agent-inbox/inbox.json`. On macOS the unread count also shows on the Dock icon.
