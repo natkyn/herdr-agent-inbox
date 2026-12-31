@@ -19,6 +19,25 @@ A click on the button opens the list just under it.
 
 The inbox only notices agents while a copy of it is running, so keep the button (or a list block) in the layout you use.
 
+## Update
+
+Herdr updates itself, but not the mods and layouts you copied in, and nothing tells you about a new version. What changed is in [CHANGELOG.md](CHANGELOG.md); on GitHub, **Watch** shows you new commits and releases.
+
+1. Get the new files: `git pull` in your clone, or download the repo again (`git clone https://github.com/natkyn/herdr-agent-inbox`).
+2. From the repo folder, copy them over the old ones.
+
+   macOS, Linux or Git Bash:
+   ```
+   cp -r mods/agent-inbox ~/.config/herdr-app/mods/
+   ```
+   PowerShell:
+   ```
+   Copy-Item mods\agent-inbox ~\.config\herdr-app\mods\ -Recurse -Force
+   ```
+3. Herdr reloads on its own. Run `herdr-app check mods/agent-inbox` if something looks off.
+
+This overwrites the mod's files, so save your own edits first. The list itself and the pinned button stay: they are in `data/agent-inbox/` and in your layout. [Glass Command](https://github.com/natkyn/herdr-glass-cmd) comes with this mod too; if you use that layout, update from there so its two parts match.
+
 ## Use
 
 - **Rows:** a click goes to the agent (its space, tab and pane) and marks it read. `Read`, `15m` / `1h` (snooze: it comes back unread), `Unread`, and `✕` to remove it.
