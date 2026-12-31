@@ -13,9 +13,11 @@ When an agent waits on you, or finishes while you are away, it lands in the inbo
    ```
    herdr-app check mods/agent-inbox
    ```
-3. Press Ctrl+Shift+P and run **Inbox: open**. The list opens, and so does a small floating `● INBOX n` window. It takes no room in your layout: drag it anywhere and Herdr keeps the spot, and brings it back the next time you start Herdr. A click on it opens the list; its `✕` hides it until you run **Inbox: open** again.
+3. Press Ctrl+Shift+P, run **Inbox: open**, and press **Pin to title bar** at the top of the list. A small `● INBOX n` button now sits over the middle of the title bar, all the time, and keeps watching. On Herdr's own layouts (like the default one) Herdr doesn't allow new pieces, so the button goes into a copy named `<layout>-inbox` and Herdr switches to it; `ctrl-shift-l` switches back. The button can be dragged to another edge; Herdr keeps the spot.
 
-The inbox only notices agents while a copy of it is running: the floating window, or a block in your layout (below). With none of them open, nothing is tracked in between.
+A click on the button opens the list just under it.
+
+The inbox only notices agents while a copy of it is running, so keep the button (or a list block) in the layout you use.
 
 ## Use
 
@@ -27,7 +29,7 @@ The inbox only notices agents while a copy of it is running: the floating window
   ```json
   { "global": { "alt-i": "agent-inbox.next", "alt-shift-i": "agent-inbox.mark" } }
   ```
-- **In a layout instead:** a block or pane with `{"mod": "agent-inbox"}` shows the list; with props `{"compact": true}` it is the `INBOX n` button. Then the palette opens only the list, not the floating window.
+- **By hand:** a block or pane with `{"mod": "agent-inbox"}` shows the list; with props `{"compact": true}` it is the `INBOX n` button. Pin to title bar adds exactly this to the tab bar node (`tabs`, else the root): `"floating": [{ "id": "agent-inbox", "content": { "mod": "agent-inbox", "props": { "compact": true } }, "edge": "top", "align": "center" }]`.
 - **Demo:** props `{"demo": true}` shows sample items and tracks nothing, for screenshots.
 
 The list is saved in `~/.config/herdr-app/data/agent-inbox/inbox.json`. On macOS the unread count also shows on the Dock icon.
