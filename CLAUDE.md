@@ -9,4 +9,4 @@ Herdr 的 mod：等你回覆、或在你離開時做完的 agent 留在收件匣
 - `RECIPE.md` 要和實際檔案一致：改了外觀或行為就一起改。
 - 寫 Herdr mod 的規則在 Herdr home 的 `AGENTS.md`。
 - 驗收時另外量 CPU：Herdr 的程序 `herdr-app`，開關各量 60 秒比較（2026-12-31：開 15～18%、關 15～16%，在誤差內）。
-- git 遠端預計是公開的 GitHub repo（topic `herdr-mod`，會被 herdr.dev/mods 收錄）。推送就等於公開發布：推之前確認沒有個人資料，並問使用者。
+- git 遠端是公開的 GitHub repo `natkyn/herdr-agent-inbox`（分支 `main`，topic `herdr-mod`，會被 herdr.dev/mods 收錄）。推送就等於公開發布：推之前確認沒有個人資料，並問使用者。
